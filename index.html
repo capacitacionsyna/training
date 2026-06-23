@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Ventas — Smartwatch</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F6F3;
+    --surface: #FFFFFF;
+    --border: rgba(0,0,0,0.08);
+    --text: #1A1A18;
+    --text-sec: #666660;
+    --text-hint: #999992;
+    --blue-bg: #E6F1FB; --blue-text: #0C447C; --blue-accent: #185FA5;
+    --teal-bg: #E1F5EE; --teal-text: #085041; --teal-accent: #0F6E56;
+    --amber-bg: #FAEEDA; --amber-text: #633806; --amber-accent: #BA7517;
+    --coral-bg: #FAECE7; --coral-text: #712B13; --coral-accent: #993C1D;
+    --purple-bg: #EEEDFE; --purple-text: #3C3489; --purple-accent: #534AB7;
+    --green-bg: #EAF3DE; --green-text: #27500A; --green-accent: #3B6D11;
+    --gray-bg: #F1EFE8; --gray-text: #444441; --gray-accent: #5F5E5A;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  }
+
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.6; }
+
+  .layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+
+  .sidebar { background: var(--surface); border-right: 1px solid var(--border); position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; overflow-y: auto; }
+
+  .sidebar-logo { padding: 1.5rem 1.25rem 1rem; border-bottom: 1px solid var(--border); }
+  .sidebar-logo .logo-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-hint); margin-bottom: 4px; }
+  .sidebar-logo h1 { font-size: 17px; font-weight: 600; color: var(--text); line-height: 1.3; }
+
+  .sidebar-brands { padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--border); }
+  .sidebar-brands .brands-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-hint); margin-bottom: 6px; }
+
+  .brand-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 500; margin: 2px 2px 2px 0; }
+  .brand-chip.main { background: var(--blue-bg); color: var(--blue-text); }
+  .brand-chip.other { background: var(--gray-bg); color: var(--gray-text); }
+
+  .nav-menu { padding: 0.75rem 0; flex: 1; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 1.25rem; font-size: 14px; font-weight: 400; color: var(--text-sec); cursor: pointer; border: none; background: none; width: 100%; text-align: left; border-left: 3px solid transparent; transition: all 0.15s ease; font-family: 'DM Sans', sans-serif; }
+  .nav-item:hover { background: var(--bg); color: var(--text); }
+  .nav-item.active { background: var(--bg); color: var(--text); font-weight: 500; border-left-color: var(--text); }
+  .nav-icon { font-size: 16px; flex-shrink: 0; }
+
+  .main { padding: 2rem 2.5rem; max-width: 860px; }
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .page-header { margin-bottom: 1.75rem; }
+  .page-header .breadcrumb { font-size: 12px; color: var(--text-hint); margin-bottom: 6px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+  .page-header h2 { font-size: 26px; font-weight: 600; color: var(--text); line-height: 1.2; }
+  .page-header p { font-size: 14px; color: var(--text-sec); margin-top: 6px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-bottom: 1rem; box-shadow: var(--shadow); }
+  .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .card p { font-size: 14px; color: var(--text-sec); line-height: 1.65; }
+  .card.featured { border: 2px solid var(--blue-accent); }
+
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+  .card-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.02em; }
+  .badge-blue { background: var(--blue-bg); color: var(--blue-text); }
+  .badge-teal { background: var(--teal-bg); color: var(--teal-text); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber-text); }
+  .badge-coral { background: var(--coral-bg); color: var(--coral-text); }
+  .badge-purple { background: var(--purple-bg); color: var(--purple-text); }
+  .badge-green { background: var(--green-bg); color: var(--green-text); }
+  .badge-gray { background: var(--gray-bg); color: var(--gray-text); }
+
+  .tip { background: var(--teal-bg); border-left: 3px solid var(--teal-accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px; margin-top: 12px; font-size: 13px; color: var(--teal-text); line-height: 1.6; }
+  .tip strong { color: #04342C; }
+
+  .warn { background: var(--amber-bg); border-left: 3px solid var(--amber-accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px; margin-top: 12px; font-size: 13px; color: var(--amber-text); line-height: 1.6; }
+  .warn strong { color: #412402; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  th { padding: 8px 10px; text-align: left; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-hint); border-bottom: 1px solid var(--border); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; line-height: 1.5; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg); }
+
+  .proc-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .proc-header { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .proc-header .name { font-weight: 600; font-size: 15px; }
+  .proc-body { padding: 12px 16px; border-top: 1px solid var(--border); }
+  .proc-body p { font-size: 13px; color: var(--text-sec); line-height: 1.6; margin-bottom: 8px; }
+
+  .perf-wrap { margin-bottom: 10px; }
+  .perf-label { font-size: 11px; color: var(--text-hint); margin-bottom: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+  .perf-track { background: var(--border); border-radius: 4px; height: 6px; }
+  .perf-bar { height: 6px; border-radius: 4px; }
+
+  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  .feat-item { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 12px; text-align: center; }
+  .feat-icon { font-size: 1.6rem; margin-bottom: 6px; }
+  .feat-item h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .feat-item p { font-size: 12px; color: var(--text-sec); line-height: 1.5; }
+
+  .screen-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .screen-swatch { height: 56px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; border: 1px solid var(--border); }
+
+  .brand-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .brand-header { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .brand-header .name { font-weight: 600; font-size: 15px; }
+  .brand-body { padding: 12px 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-sec); line-height: 1.6; }
+
+  @media (max-width: 700px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: fixed; bottom: 0; top: auto; height: auto; width: 100%; border-right: none; border-top: 1px solid var(--border); flex-direction: row; z-index: 100; overflow-x: auto; }
+    .sidebar-logo, .sidebar-brands { display: none; }
+    .nav-menu { display: flex; padding: 0; }
+    .nav-item { flex-direction: column; gap: 2px; padding: 8px 10px; font-size: 10px; border-left: none; border-top: 3px solid transparent; white-space: nowrap; }
+    .nav-item.active { border-top-color: var(--text); border-left-color: transparent; }
+    .main { padding: 1.25rem 1rem 6rem; }
+    .card-grid, .card-grid-3, .feat-grid, .screen-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-tag">Manual de ventas</div>
+      <h1>Guía Smartwatch</h1>
+    </div>
+    <div class="sidebar-brands">
+      <div class="brands-label">Marcas principales</div>
+      <span class="brand-chip main">★ Samsung</span>
+      <span class="brand-chip main">★ Riiing</span>
+      <div style="margin-top:4px;">
+        <span class="brand-chip other">Zentia</span>
+        <span class="brand-chip other">Motorola</span>
+        <span class="brand-chip other">Colmi</span>
+      </div>
+    </div>
+    <nav class="nav-menu">
+      <button class="nav-item active" onclick="show('intro', this)">
+        <span class="nav-icon">⌚</span> ¿Qué es?
+      </button>
+      <button class="nav-item" onclick="show('pantalla', this)">
+        <span class="nav-icon">📺</span> Pantallas
+      </button>
+      <button class="nav-item" onclick="show('procesador', this)">
+        <span class="nav-icon">⚙️</span> Procesadores
+      </button>
+      <button class="nav-item" onclick="show('funciones', this)">
+        <span class="nav-icon">❤️</span> Funciones
+      </button>
+      <button class="nav-item" onclick="show('marcas', this)">
+        <span class="nav-icon">🏷️</span> Marcas
+      </button>
+      <button class="nav-item" onclick="show('perfiles', this)">
+        <span class="nav-icon">👤</span> ¿Para quién?
+      </button>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- INTRO -->
+    <div id="sec-intro" class="section active">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 1</div>
+        <h2>¿Qué es un smartwatch?</h2>
+        <p>El primer módulo para entender qué le estás vendiendo al cliente y cómo diferenciarlo de un reloj común.</p>
+      </div>
+
+      <div class="card">
+        <h3>La definición simple para el cliente</h3>
+        <p>Un smartwatch es un reloj inteligente que se conecta al celular y te permite recibir notificaciones, medir tu salud, hacer llamadas y mucho más — todo desde la muñeca, sin sacar el teléfono del bolsillo.</p>
+        <div class="tip">
+          <strong>💬 Frase de apertura:</strong> "Es como tener lo más importante de tu celular en la muñeca. Notificaciones, llamadas, música, pasos, ritmo cardíaco — todo sin tener que sacar el teléfono."
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Smartwatch vs. reloj común vs. smartband</h3>
+        <table>
+          <tr><th>Dispositivo</th><th>¿Qué puede hacer?</th><th>Para quién</th></tr>
+          <tr>
+            <td><strong>Reloj común</strong></td>
+            <td>Solo hora y fecha. Sin conectividad.</td>
+            <td>Quien solo quiere ver la hora</td>
+          </tr>
+          <tr>
+            <td><strong>Smartband / pulsera</strong></td>
+            <td>Pasos, sueño, ritmo cardíaco básico. Pantalla pequeña.</td>
+            <td>Quien quiere salud a bajo precio</td>
+          </tr>
+          <tr>
+            <td><strong>Smartwatch</strong></td>
+            <td>Notificaciones, llamadas, GPS, salud completa, apps, pagos.</td>
+            <td>Quien quiere tecnología y estilo en la muñeca</td>
+          </tr>
+        </table>
+        <div class="tip"><strong>💬 Si el cliente duda entre smartband y smartwatch:</strong> "La pulsera solo mide. El smartwatch mide, te avisa cuando te llaman, te muestra los mensajes y tiene pantalla grande para verlo todo cómodo. Por un poco más, ganás mucho."</div>
+      </div>
+
+      <div class="card">
+        <h3>¿Con qué celulares es compatible?</h3>
+        <table>
+          <tr><th>Smartwatch</th><th>Compatibilidad</th><th>Funciona mejor con</th></tr>
+          <tr><td><strong>Samsung Galaxy Watch</strong></td><td>Android e iOS</td><td>Samsung Galaxy (funciones completas con One UI)</td></tr>
+          <tr><td><strong>Riiing, Colmi, Zentia</strong></td><td>Android e iOS</td><td>Cualquier celular vía app propia (Bluetooth)</td></tr>
+          <tr><td><strong>Motorola Moto Watch</strong></td><td>Android e iOS</td><td>Cualquier celular Android</td></tr>
+        </table>
+        <div class="warn"><strong>⚠️ Importante para el vendedor:</strong> Siempre preguntá qué celular tiene el cliente antes de recomendar. Con Samsung Watch y celular Samsung la experiencia es completa. Con otros celulares puede que algunas funciones avanzadas no estén disponibles.</div>
+      </div>
+    </div>
+
+    <!-- PANTALLA -->
+    <div id="sec-pantalla" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 2</div>
+        <h2>Tipos de pantalla</h2>
+        <p>En un smartwatch la pantalla es pequeña pero decisiva. Afecta la visibilidad al sol, el consumo de batería y el aspecto del reloj.</p>
+      </div>
+
+      <div class="card featured">
+        <div class="badge badge-blue">AMOLED — La mejor opción</div>
+        <h3>Cómo funciona: cada píxel emite su propia luz</h3>
+        <p>Sin retroiluminación. Cuando algo es negro, el píxel se apaga. Resultado: negros perfectos, colores ultra vivos, contraste altísimo y excelente ahorro de batería — especialmente con fondos oscuros.</p>
+        <div class="screen-row">
+          <div class="screen-swatch" style="background:#000; color:#fff;">Negro real — píxel apagado</div>
+          <div class="screen-swatch" style="background:linear-gradient(135deg,#e63946,#f4a261); color:#fff;">Colores ultravivos</div>
+        </div>
+        <p style="font-size:13px; color: var(--text-sec); margin-top:6px;">Lo encontrás en: <strong>Samsung Galaxy Watch 6/5/4, Motorola Moto Watch gama alta, Colmi C81</strong></p>
+        <div class="tip"><strong>💬 Venta:</strong> "Con AMOLED el reloj se ve hermoso — colores vivos, negros profundos y se ve perfecto bajo el sol. Además ahorra más batería porque apaga los píxeles negros. Es la pantalla que tienen los relojes premium."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-teal">Super AMOLED — Versión mejorada</div>
+        <h3>AMOLED con integración táctil directa en pantalla</h3>
+        <p>Samsung lo usa en sus Galaxy Watch de gama alta. El digitalizador táctil está integrado dentro del panel (no encima), lo que da una pantalla más fina, más brillante y con mejor respuesta al toque. Los colores son aún más vivos y el consumo energético es muy eficiente.</p>
+        <p style="font-size:13px; color: var(--text-sec); margin-top:6px;">Lo encontrás en: <strong>Samsung Galaxy Watch 6 Classic, Watch 5 Pro</strong></p>
+        <div class="tip"><strong>💬 Venta:</strong> "El Galaxy Watch usa Super AMOLED — es un escalón más arriba del AMOLED normal. La pantalla responde mejor al toque, se ve más nítida y los colores son más precisos. Es la mejor pantalla del mercado en smartwatch."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-purple">LCD / TFT — Opción económica</div>
+        <h3>Cómo funciona: retroiluminación LED + cristales líquidos</h3>
+        <p>Una luz trasera ilumina toda la pantalla constantemente. Los colores son correctos pero los negros son en realidad gris oscuro y el consumo de batería es mayor porque la luz siempre está encendida.</p>
+        <div class="screen-row">
+          <div class="screen-swatch" style="background:#1c1c2e; color:#888; font-size:11px;">Negro "gris oscuro"</div>
+          <div class="screen-swatch" style="background:#e9ecef; color:#444;">Colores aceptables</div>
+        </div>
+        <p style="font-size:13px; color: var(--text-sec); margin-top:6px;">Lo encontrás en: <strong>Riiing, Zentia, Colmi gama entrada, algunos Motorola básicos</strong></p>
+        <div class="tip"><strong>💬 Venta:</strong> "Para el precio que tiene, la pantalla cumple muy bien. Se ve claro, las notificaciones se leen sin problema y dura más batería que muchos smartphones."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-green">Always On Display (AOD)</div>
+        <h3>La pantalla que siempre muestra la hora</h3>
+        <p>Función exclusiva de relojes con AMOLED. Permite que la pantalla muestre la hora y datos básicos sin que el cliente tenga que levantar la muñeca o tocar el reloj. Solo consume los píxeles necesarios.</p>
+        <div class="tip"><strong>💬 Venta:</strong> "Con Always On siempre ves la hora con solo mirar — igual que un reloj analógico, pero digital. No hace falta mover la muñeca ni tocar nada."</div>
+        <div class="warn"><strong>⚠️ Aclaración:</strong> El AOD consume algo más de batería. Recomendá activarlo solo a quienes usan el reloj como reemplazo del reloj analógico tradicional.</div>
+      </div>
+
+      <div class="card">
+        <h3>Comparativa rápida de pantallas</h3>
+        <table>
+          <tr><th>Tecnología</th><th>Negros</th><th>Colores</th><th>Batería</th><th>AOD</th><th>Precio</th></tr>
+          <tr><td><strong>Super AMOLED</strong></td><td>Perfecto</td><td>Máximo</td><td>Muy eficiente</td><td>Sí</td><td>Premium</td></tr>
+          <tr><td><strong>AMOLED</strong></td><td>Perfecto</td><td>Muy alto</td><td>Eficiente</td><td>Sí</td><td>Medio-alto</td></tr>
+          <tr><td><strong>LCD / TFT</strong></td><td>Gris oscuro</td><td>Bueno</td><td>Normal</td><td>No</td><td>Económico</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- PROCESADOR -->
+    <div id="sec-procesador" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 3</div>
+        <h2>Procesadores</h2>
+        <p>El procesador define qué tan fluido responde el reloj, qué funciones soporta y cuánto dura la batería. En smartwatch los chips son distintos a los de celulares — están optimizados para consumir muy poca energía.</p>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="tip" style="margin-top:0;">
+          <strong>💬 Frase para cualquier cliente:</strong> "¿Viste que algunos relojes inteligentes tardan en responder o se traban al cambiar la pantalla? Eso es el procesador quedándose corto. Con un buen chip todo fluye como tiene que fluir."
+        </div>
+      </div>
+
+      <div class="proc-card">
+        <div class="proc-header" style="background: var(--blue-bg);">
+          <span class="name" style="color: var(--blue-text);">Exynos W — Samsung</span>
+          <span class="badge badge-blue">Samsung Galaxy Watch</span>
+        </div>
+        <div class="proc-body">
+          <p>Chip propio de Samsung diseñado exclusivamente para sus smartwatches. Optimizado para Wear OS y One UI Watch — por eso todo funciona en armonía: salud, notificaciones, GPS y pagos sin lag.</p>
+          <div class="perf-wrap">
+            <div class="perf-label">Rendimiento</div>
+            <div class="perf-track"><div class="perf-bar" style="width: 90%; background: var(--blue-accent);"></div></div>
+          </div>
+          <div class="perf-wrap">
+            <div class="perf-label">Eficiencia de batería</div>
+            <div class="perf-track"><div class="perf-bar" style="width: 85%; background: var(--teal-accent);"></div></div>
+          </div>
+          <div class="tip"><strong>💬 Venta:</strong> "Samsung hace el chip y el sistema operativo juntos — por eso el Galaxy Watch responde al instante, el GPS conecta rápido y la batería dura más que en otros relojes de precio similar."</div>
+        </div>
+      </div>
+
+      <div class="proc-card">
+        <div class="proc-header" style="background: var(--teal-bg);">
+          <span class="name" style="color: var(--teal-text);">Snapdragon Wear — Qualcomm</span>
+          <span class="badge badge-teal">Motorola, gama alta</span>
+        </div>
+        <div class="proc-body">
+          <p>El chip de Qualcomm adaptado para wearables. Ofrece muy buen rendimiento, soporte para GPS independiente y conectividad 4G en algunos modelos. Lo encontrás en el Motorola Moto Watch y relojes Android de gama media-alta.</p>
+          <div class="perf-wrap">
+            <div class="perf-label">Rendimiento</div>
+            <div class="perf-track"><div class="perf-bar" style="width: 78%; background: var(--teal-accent);"></div></div>
+          </div>
+          <div class="perf-wrap">
+            <div class="perf-label">Eficiencia de batería</div>
+            <div class="perf-track"><div class="perf-bar" style="width: 72%; background: var(--blue-accent);"></div></div>
+          </div>
+          <div class="tip"><strong>💬 Venta:</strong> "El Motorola usa el chip de Qualcomm — el mismo proveedor que equipa a los mejores celulares Android. El rendimiento es muy fluido y tiene funciones independientes sin necesitar el celular cerca."</div>
+        </div>
+      </div>
+
+      <div class="proc-card">
+        <div class="proc-header" style="background: var(--amber-bg);">
+          <span class="name" style="color: var(--amber-text);">RTL8762 / Nordic — Chips de gama media</span>
+          <span class="badge badge-amber">Riiing, Zentia, Colmi</span>
+        </div>
+        <div class="proc-body">
+          <p>Chips especializados en conectividad Bluetooth de bajo consumo. No tienen la potencia de un Exynos o Snapdragon, pero están muy bien optimizados para las funciones básicas del smartwatch: salud, notificaciones y larga duración de batería. Son la razón por la que estos relojes duran 7 a 15 días sin cargar.</p>
+          <div class="perf-wrap">
+            <div class="perf-label">Rendimiento</div>
+            <div class="perf-track"><div class="perf-bar" style="width: 52%; background: var(--amber-accent);"></div></div>
+          </div>
+          <div class="perf-wrap">
+            <div class="perf-label">Eficiencia de batería</div>
+            <div class="perf-track"><div class="perf-bar" style="width: 95%; background: var(--green-accent);"></div></div>
+          </div>
+          <div class="tip"><strong>💬 Venta:</strong> "Lo que hace especial a este reloj es la batería — dura hasta 15 días sin cargar. Eso es porque el chip consume muy poca energía. Para quien quiere salud y notificaciones sin preocuparse por cargar todos los días, es ideal."</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Sistema operativo del smartwatch</h3>
+        <table>
+          <tr><th>Sistema</th><th>Lo usan</th><th>Características</th></tr>
+          <tr><td><strong>Wear OS (Google)</strong></td><td>Samsung Galaxy Watch, Motorola</td><td>Apps de Google, Google Maps, Google Pay, tienda de apps propia</td></tr>
+          <tr><td><strong>RTOS (propio)</strong></td><td>Riiing, Zentia, Colmi</td><td>Sistema cerrado y optimizado. Sin tienda de apps pero muy estable y eficiente en batería</td></tr>
+        </table>
+        <div class="warn"><strong>⚠️ Para el vendedor:</strong> Los relojes con RTOS (Riiing, Colmi, Zentia) no pueden instalar apps adicionales. Funcionan con las funciones que traen de fábrica. Si el cliente quiere instalar apps o juegos en el reloj, necesita un Samsung Galaxy Watch o Motorola con Wear OS.</div>
+      </div>
+    </div>
+
+    <!-- FUNCIONES -->
+    <div id="sec-funciones" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 4</div>
+        <h2>Funciones principales</h2>
+        <p>Las funciones son el argumento de venta más poderoso. Cada una resuelve algo concreto en la vida del cliente.</p>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat-item">
+          <div class="feat-icon">❤️</div>
+          <h4>Ritmo cardíaco</h4>
+          <p>Mide las pulsaciones en tiempo real y avisa si hay anomalías.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🩸</div>
+          <h4>Oxígeno en sangre (SpO2)</h4>
+          <p>Mide el nivel de oxigenación. Muy valorado por deportistas y mayores.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">😴</div>
+          <h4>Monitor de sueño</h4>
+          <p>Analiza fases del sueño: liviano, profundo y REM.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">👟</div>
+          <h4>Contador de pasos</h4>
+          <p>Pedómetro + calorías quemadas + distancia recorrida.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">📍</div>
+          <h4>GPS</h4>
+          <p>Registra rutas sin necesitar el celular cerca. Para runners y ciclistas.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🏃</div>
+          <h4>Modos deportivos</h4>
+          <p>Running, ciclismo, natación, fútbol, yoga y más según el modelo.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">📲</div>
+          <h4>Notificaciones</h4>
+          <p>WhatsApp, llamadas, Gmail, Instagram — todo en la muñeca.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">📞</div>
+          <h4>Llamadas por Bluetooth</h4>
+          <p>Atender y hacer llamadas desde el reloj sin sacar el celular.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🎵</div>
+          <h4>Control de música</h4>
+          <p>Pausar, cambiar canción y subir el volumen desde la muñeca.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">💳</div>
+          <h4>Pagos (NFC)</h4>
+          <p>Pagar con el reloj como si fuera una tarjeta sin contacto.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🌡️</div>
+          <h4>Temperatura corporal</h4>
+          <p>Monitorea variaciones de temperatura. Disponible en modelos premium.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🔋</div>
+          <h4>Larga duración</h4>
+          <p>Desde 1–2 días (Galaxy Watch) hasta 15 días (Riiing, Colmi).</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>¿Qué función vende más según el perfil del cliente?</h3>
+        <table>
+          <tr><th>El cliente menciona…</th><th>Función clave a destacar</th><th>Frase de venta</th></tr>
+          <tr><td>"Quiero cuidar mi salud"</td><td>Ritmo cardíaco + SpO2 + sueño</td><td>"Este reloj te da un monitoreo completo de salud las 24 horas. Te avisa si algo no está bien."</td></tr>
+          <tr><td>"Hago deporte / corro"</td><td>GPS + modos deportivos + SpO2</td><td>"Con el GPS incorporado podés salir a correr sin el celular y ver tu ruta exacta después."</td></tr>
+          <tr><td>"No quiero perderme llamadas"</td><td>Llamadas Bluetooth + notificaciones</td><td>"Podés atender llamadas directo desde el reloj. Tenés el celular en el bolso y igual contestás."</td></tr>
+          <tr><td>"Quiero pagar sin tarjeta"</td><td>NFC / pagos sin contacto</td><td>"Con este reloj podés pagar acercándolo al posnet, igual que una tarjeta sin contacto."</td></tr>
+          <tr><td>"Se me olvida cargar todo"</td><td>Larga duración de batería</td><td>"Este reloj dura hasta 15 días con una carga. Lo cargás una vez y te olvidás."</td></tr>
+          <tr><td>"Es para mi hijo que hace deporte"</td><td>GPS + pasos + resistencia al agua</td><td>"Tiene GPS para registrar sus entrenos y es resistente al agua — lo puede usar nadando."</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Resistencia al agua — IP y ATM</h3>
+        <p>Uno de los puntos que más pregunta el cliente. Hay que saber explicarlo rápido:</p>
+        <table style="margin-top:10px;">
+          <tr><th>Certificación</th><th>¿Qué significa?</th><th>¿Se puede mojar?</th></tr>
+          <tr><td><strong>IP67</strong></td><td>Resistente a salpicaduras y lluvia</td><td>Sí, pero no sumergir</td></tr>
+          <tr><td><strong>IP68</strong></td><td>Sumergible hasta 1.5m / 30 min</td><td>Sí, ducharse y nadar en pileta</td></tr>
+          <tr><td><strong>5ATM</strong></td><td>Resistente hasta 50 metros de profundidad</td><td>Sí, natación y snorkel</td></tr>
+          <tr><td><strong>Sin certificación</strong></td><td>Solo salpicaduras leves</td><td>Cuidado con el agua</td></tr>
+        </table>
+        <div class="tip"><strong>💬 Venta:</strong> "Si va a usarlo en el gimnasio, bajo la ducha o en la pileta, fijate que tenga IP68 o 5ATM. Con eso no hay que sacárselo para nada."</div>
+      </div>
+    </div>
+
+    <!-- MARCAS -->
+    <div id="sec-marcas" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 5</div>
+        <h2>Marcas que vendemos</h2>
+        <p>Conocer el diferencial de cada marca te permite dirigir la venta según el presupuesto y las necesidades del cliente sin dudar.</p>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-header" style="background: var(--blue-bg);">
+          <span class="name" style="color: var(--blue-text);">★ Samsung Galaxy Watch</span>
+          <span class="badge badge-blue">Marca principal — Premium</span>
+        </div>
+        <div class="brand-body">
+          <p><strong>Sistema:</strong> Wear OS + One UI Watch (Google + Samsung)</p>
+          <p><strong>Pantalla:</strong> Super AMOLED — la mejor del mercado</p>
+          <p><strong>Procesador:</strong> Exynos W — chip propio de Samsung</p>
+          <p><strong>Batería:</strong> 1 a 2 días (Watch 6) hasta 3–4 días (Watch 6 Classic)</p>
+          <p><strong>Diferencial:</strong> GPS propio, ECG, presión arterial, NFC para pagos, tienda de apps, llamadas independientes, integración total con celulares Samsung.</p>
+          <div class="tip"><strong>💬 Venta:</strong> "El Galaxy Watch es el reloj más completo del mercado Android. Tiene ECG, mide la presión arterial, tiene GPS, podés pagar con él y tiene su propia tienda de apps. Si el cliente tiene Samsung, la integración es perfecta — es como si el celular y el reloj fueran uno solo."</div>
+          <div class="warn" style="margin-top:8px;"><strong>⚠️ Para el vendedor:</strong> Funciones como ECG y presión arterial solo están disponibles cuando se usa con un celular Samsung Galaxy. Con otros Android funcionan, pero sin esas funciones exclusivas.</div>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-header" style="background: var(--blue-bg);">
+          <span class="name" style="color: var(--blue-text);">★ Riiing</span>
+          <span class="badge badge-blue">Marca principal — Mejor relación precio/valor</span>
+        </div>
+        <div class="brand-body">
+          <p><strong>Sistema:</strong> RTOS propio (sin tienda de apps)</p>
+          <p><strong>Pantalla:</strong> AMOLED o LCD según el modelo</p>
+          <p><strong>Procesador:</strong> Chip BT de bajo consumo</p>
+          <p><strong>Batería:</strong> 7 a 15 días según el modelo</p>
+          <p><strong>Diferencial:</strong> Excelente duración de batería, buen monitoreo de salud, llamadas Bluetooth, compatible con Android e iOS, diseños modernos a precio accesible.</p>
+          <div class="tip"><strong>💬 Venta:</strong> "Riiing es nuestra propuesta con la mejor relación precio-calidad. Dura hasta 15 días sin cargar, tiene todo lo que necesitás para el día a día — notificaciones, salud, llamadas — y se ve muy bien en la muñeca. Para quien quiere un smartwatch funcional sin pagar una fortuna, es la elección ideal."</div>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-header" style="background: var(--teal-bg);">
+          <span class="name" style="color: var(--teal-text);">Motorola Moto Watch</span>
+          <span class="badge badge-teal">Gama media</span>
+        </div>
+        <div class="brand-body">
+          <p><strong>Sistema:</strong> Wear OS (Google) en modelos premium / RTOS en básicos</p>
+          <p><strong>Pantalla:</strong> AMOLED en gama alta, LCD en básicos</p>
+          <p><strong>Procesador:</strong> Snapdragon Wear (gama alta) / chip propio (básicos)</p>
+          <p><strong>Batería:</strong> 2 a 5 días según el modelo</p>
+          <p><strong>Diferencial:</strong> Diseño clásico y elegante, buena construcción, integración con Android, cliente que ya conoce y confía en la marca Motorola.</p>
+          <div class="tip"><strong>💬 Venta:</strong> "Para el cliente que ya usa Motorola y quiere coherencia de marca, o quien busca un reloj de diseño más clásico y elegante que los modelos deportivos. Motorola tiene muy buena construcción y el nombre ya genera confianza."</div>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-header" style="background: var(--amber-bg);">
+          <span class="name" style="color: var(--amber-text);">Zentia</span>
+          <span class="badge badge-amber">Gama accesible</span>
+        </div>
+        <div class="brand-body">
+          <p><strong>Sistema:</strong> RTOS propio</p>
+          <p><strong>Pantalla:</strong> LCD / TFT</p>
+          <p><strong>Procesador:</strong> Chip BT de bajo consumo</p>
+          <p><strong>Batería:</strong> 7 a 10 días</p>
+          <p><strong>Diferencial:</strong> Precio muy accesible, funciones de salud básicas completas, ideal para primer smartwatch o regalo. Compatible con Android e iOS.</p>
+          <div class="tip"><strong>💬 Venta:</strong> "Para el cliente que nunca tuvo un smartwatch y quiere probar sin gastar mucho, Zentia es perfecto. Tiene todo lo básico — pasos, sueño, notificaciones, llamadas — y el precio es muy accesible. Si le gusta, después sube a algo más completo."</div>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-header" style="background: var(--gray-bg);">
+          <span class="name" style="color: var(--gray-text);">Colmi</span>
+          <span class="badge badge-gray">Gama entrada / diseño</span>
+        </div>
+        <div class="brand-body">
+          <p><strong>Sistema:</strong> RTOS propio</p>
+          <p><strong>Pantalla:</strong> AMOLED en algunos modelos, LCD en básicos</p>
+          <p><strong>Procesador:</strong> Chip BT optimizado</p>
+          <p><strong>Batería:</strong> 7 a 12 días</p>
+          <p><strong>Diferencial:</strong> Muy buena relación precio-diseño. Algunos modelos tienen AMOLED a un precio bajo. Buenas opciones para quien quiere estilo sin gastar mucho.</p>
+          <div class="tip"><strong>💬 Venta:</strong> "Colmi tiene modelos con pantalla AMOLED a un precio muy bajo — se ve espectacular en la muñeca. Para el cliente que quiere que el reloj luzca bien y no quiere gastar mucho, es una sorpresa muy agradable."</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Resumen comparativo de marcas</h3>
+        <table>
+          <tr><th>Marca</th><th>Pantalla</th><th>Batería</th><th>Apps propias</th><th>Perfil ideal</th></tr>
+          <tr><td><strong>★ Samsung</strong></td><td>Super AMOLED</td><td>1–4 días</td><td>Sí (Wear OS)</td><td>Usuario exigente / Samsung</td></tr>
+          <tr><td><strong>★ Riiing</strong></td><td>AMOLED / LCD</td><td>7–15 días</td><td>No</td><td>Mejor precio/valor</td></tr>
+          <tr><td>Motorola</td><td>AMOLED / LCD</td><td>2–5 días</td><td>Sí (algunos)</td><td>Diseño clásico / fidelidad de marca</td></tr>
+          <tr><td>Zentia</td><td>LCD</td><td>7–10 días</td><td>No</td><td>Primer smartwatch / regalo</td></tr>
+          <tr><td>Colmi</td><td>AMOLED / LCD</td><td>7–12 días</td><td>No</td><td>Diseño + precio bajo</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- PERFILES -->
+    <div id="sec-perfiles" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 6</div>
+        <h2>¿Para quién es cada smartwatch?</h2>
+        <p>La pregunta clave: "¿Para qué lo vas a usar principalmente?" Con eso tenés todo para cerrar la venta.</p>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-blue">🏃 Para hacer deporte</div>
+        <h3>El cliente corre, va al gym o practica deportes</h3>
+        <p>Necesita GPS, modos deportivos, resistencia al agua y monitoreo de salud completo.</p>
+        <div class="tip"><strong>💬 Recomendación:</strong> Samsung o Riiing. "Con el GPS podés salir a correr sin el celular y ver tu ruta y rendimiento después. Aguanta sudor y lluvia sin problema."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-teal">❤️ Para cuidar la salud</div>
+        <h3>El cliente quiere monitorear su bienestar</h3>
+        <p>Ritmo cardíaco continuo, SpO2, monitor de sueño, alertas de salud.</p>
+        <div class="tip"><strong>💬 Recomendación:</strong> Samsung o Riiing. "Este reloj te mide el corazón las 24 horas y te avisa si algo no está normal. Para quien quiere estar atento a su salud sin ir al médico todo el tiempo."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-purple">💼 Para el trabajo / productividad</div>
+        <h3>El cliente quiere estar conectado sin depender del celular</h3>
+        <p>Notificaciones, respuestas rápidas, llamadas, agenda y pagos sin contacto.</p>
+        <div class="tip"><strong>💬 Recomendación:</strong> Samsung o Motorola. "En reuniones o con las manos ocupadas, podés ver mensajes, rechazar llamadas y hasta pagar con el reloj. Sin sacar el celular en ningún momento."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-amber">🎁 Para regalar</div>
+        <h3>El cliente compra para otra persona</h3>
+        <p>Diseño atractivo, fácil de usar, precio accesible, compatibilidad amplia.</p>
+        <div class="tip"><strong>💬 Recomendación:</strong> Riiing, Zentia o Colmi. "Compatible con cualquier celular, fácil de configurar y se ve muy bien. Para alguien que nunca tuvo un smartwatch, es un regalo que se luce mucho."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-gray">👵 Para adultos mayores</div>
+        <h3>El cliente compra para sus padres o abuelos</h3>
+        <p>Pantalla grande, texto visible, fácil de leer, monitoreo de salud y detección de caídas.</p>
+        <div class="tip"><strong>💬 Recomendación:</strong> Samsung o Riiing. "Lo importante acá es que la pantalla se vea bien y sea fácil de leer. Samsung tiene letras grandes y mide el corazón todo el tiempo — muy útil para estar tranquilo."</div>
+
+      </div>
+
+      <div class="card">
+        <h3>Guía rápida de cierre de venta</h3>
+        <table>
+          <tr><th>Perfil</th><th>Marca recomendada</th><th>Argumento clave</th></tr>
+          <tr><td>Deportista / runner</td><td>Samsung / Riiing</td><td>GPS propio + modos deportivos + IP68</td></tr>
+          <tr><td>Cuidado de salud</td><td>Samsung / Riiing</td><td>ECG + SpO2 + monitor sueño 24hs</td></tr>
+          <tr><td>Trabajo / ejecutivo</td><td>Samsung / Motorola</td><td>NFC + notificaciones + diseño elegante</td></tr>
+          <tr><td>Primer smartwatch</td><td>Riiing / Zentia</td><td>Precio accesible + fácil de usar + larga batería</td></tr>
+          <tr><td>Regalo</td><td>Colmi / Zentia / Riiing</td><td>Diseño atractivo + compatible con todo</td></tr>
+          <tr><td>Adulto mayor</td><td>Samsung / Riiing</td><td>Pantalla grande + salud continua</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
